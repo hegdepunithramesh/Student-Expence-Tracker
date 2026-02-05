@@ -1,0 +1,1 @@
+-- This column is already included in 001_create_all_tables.sql (debts_loans table definition)

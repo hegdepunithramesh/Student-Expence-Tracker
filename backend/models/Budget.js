@@ -1,0 +1,222 @@
+import db from "../utils/db.js";
+
+export const createBudget = async ({
+  userId,
+  categoryId,
+  amount,
+  startDate,
+  endDate,
+}) => {
+  try {
+    // Start transaction
+    await db.query("START TRANSACTION");
+
+    console.log('createBudget model called with:', {
+      userId,
+      categoryId,
+      amount,
+      startDate,
+      endDate
+    });
+
+    // Validate inputs
+    if (!userId || !categoryId || !amount || !startDate || !endDate) {
+      throw new Error("All fields are required");
+    }
+
+    // Validate amount
+    if (isNaN(amount) || amount <= 0) {
+      throw new Error("Amount must be a positive number");
+    }
+
+    // Check if category exists and belongs to user
+    const [categoryRows] = await db.query(
+      "SELECT * FROM categories WHERE category_id = ? AND user_id = ?",
+      [categoryId, userId]
+    );
+
+    if (!categoryRows || categoryRows.length === 0) {
+      throw new Error("Invalid category");
+    }
+
+    // Check if dates are valid
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+
+    if (isNaN(start.getTime()) || isNaN(end.getTime())) {
+      throw new Error("Invalid date format");
+    }
+
+    if (end < start) {
+      throw new Error("End date must be after start date");
+    }
+
+    // Check for overlapping budgets in the same category
+    const [existingBudgets] = await db.query(
+      `SELECT * FROM budget 
+       WHERE category_id = ? 
+       AND user_id = ?
+       AND ((start_date BETWEEN ? AND ?) 
+            OR (end_date BETWEEN ? AND ?)
+            OR (start_date <= ? AND end_date >= ?))`,
+      [
+        categoryId,
+        userId,
+        startDate,
+        endDate,
+        startDate,
+        endDate,
+        startDate,
+        endDate,
+      ]
+    );
+
+    if (existingBudgets && existingBudgets.length > 0) {
+      throw new Error(
+        "A budget already exists for this category during the specified time period"
+      );
+    }
+
+    // Insert the budget
+    const [result] = await db.query(
+      "INSERT INTO budget (user_id, category_id, amount, remaining_amount, start_date, end_date) VALUES (?, ?, ?, ?, ?, ?)",
+      [userId, categoryId, amount, amount, startDate, endDate]
+    );
+
+    if (!result || !result.insertId) {
+      throw new Error("Failed to create budget");
+    }
+
+    await db.query("COMMIT");
+    return result.insertId;
+  } catch (error) {
+    await db.query("ROLLBACK");
+    console.error("Error in createBudget:", error);
+    throw error;
+  }
+};
+
+export const findBudgetByUserId = async (userId) => {
+  try {
+    // Validate userId
+    if (!userId) {
+      throw new Error("User ID is required");
+    }
+
+    // Get budgets with category information
+    const [rows] = await db.query(
+      `SELECT b.*, c.category_name,
+              DATE_FORMAT(b.start_date, '%Y-%m-%d') as start_date,
+              DATE_FORMAT(b.end_date, '%Y-%m-%d') as end_date,
+              COALESCE(b.remaining_amount, b.amount) as remaining_amount
+       FROM budget b 
+       JOIN categories c ON b.category_id = c.category_id 
+       WHERE b.user_id = ? 
+       ORDER BY b.start_date DESC`,
+      [userId]
+    );
+
+    return rows || [];
+  } catch (error) {
+    console.error("Error in findBudgetByUserId:", error);
+    throw error;
+  }
+};
+
+export const updateBudget = async ({
+  budgetId,
+  userId,
+  amount,
+  startDate,
+  endDate,
+}) => {
+  try {
+    await db.query("START TRANSACTION");
+
+    // Input validation
+    if (!budgetId || !userId || !amount || !startDate || !endDate) {
+      throw new Error("Missing required fields");
+    }
+
+    // Validate dates
+    const start = new Date(startDate);
+    const end = new Date(endDate);
+
+    if (isNaN(start.getTime()) || isNaN(end.getTime())) {
+      throw new Error("Invalid date format");
+    }
+
+    if (end < start) {
+      throw new Error("End date must be after start date");
+    }
+
+    // Check if budget exists and belongs to user
+    const [existing] = await db.query(
+      "SELECT * FROM budget WHERE budget_id = ? AND user_id = ? FOR UPDATE",
+      [budgetId, userId]
+    );
+
+    if (!existing || existing.length === 0) {
+      throw new Error("Budget not found or does not belong to user");
+    }
+
+    const oldAmount = parseFloat(existing[0].amount);
+    const newAmount = parseFloat(amount);
+    const amountDifference = newAmount - oldAmount;
+
+    // Update the budget
+    const [result] = await db.query(
+      "UPDATE budget SET amount = ?, remaining_amount = remaining_amount + ?, start_date = ?, end_date = ? WHERE budget_id = ? AND user_id = ?",
+      [amount, amountDifference, startDate, endDate, budgetId, userId]
+    );
+
+    if (result.affectedRows === 0) {
+      throw new Error("Failed to update budget");
+    }
+
+    await db.query("COMMIT");
+    return budgetId;
+  } catch (error) {
+    await db.query("ROLLBACK");
+    console.error("Error in updateBudget:", error);
+    throw error;
+  }
+};
+
+export const deleteBudget = async ({ budgetId, userId }) => {
+  try {
+    await db.query("START TRANSACTION");
+
+    // Input validation
+    if (!budgetId || !userId) {
+      throw new Error("Budget ID and User ID are required");
+    }
+
+    // Check if budget exists and belongs to user
+    const [existing] = await db.query(
+      "SELECT * FROM budget WHERE budget_id = ? AND user_id = ? FOR UPDATE",
+      [budgetId, userId]
+    );
+
+    if (!existing || existing.length === 0) {
+      throw new Error("Budget not found or does not belong to user");
+    }
+
+    // Delete the budget
+    const [result] = await db.query(
+      "DELETE FROM budget WHERE budget_id = ? AND user_id = ?",
+      [budgetId, userId]
+    );
+
+    if (result.affectedRows === 0) {
+      throw new Error("Failed to delete budget");
+    }
+
+    await db.query("COMMIT");
+    return true;
+  } catch (error) {
+    await db.query("ROLLBACK");
+    console.error("Error in deleteBudget:", error);
+    throw error;
+  }
+};

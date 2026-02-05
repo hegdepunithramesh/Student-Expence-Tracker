@@ -1,0 +1,1 @@
+-- Skip 002_fix_schema.sql - causes duplicate column errors (columns already exist from 001)

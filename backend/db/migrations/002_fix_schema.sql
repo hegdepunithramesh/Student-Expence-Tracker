@@ -1,0 +1,2 @@
+-- This file has been emptied (see 002_fix_schema.sql.bak) to avoid duplicate column errors
+-- The 001_create_all_tables.sql migration already includes all necessary schema

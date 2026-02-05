@@ -1,0 +1,586 @@
+/* Enhanced Dashboard Styles */.dashboard {
+
+  padding: 24px;
+
+.dashboard {  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+
+  padding: 24px;  min-height: 100vh;
+
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);}
+
+  min-height: 100vh;
+
+}.dashboard .MuiCard-root {
+
+  height: 100%;
+
+/* Stat Cards - Main KPI Cards */  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+.stat-card {  background: rgba(255, 255, 255, 0.95);
+
+  position: relative;  border-radius: 16px;
+
+  overflow: hidden;  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+  border-radius: 12px;  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);  backdrop-filter: blur(10px);
+
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);}
+
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+
+  border: 1px solid rgba(255, 255, 255, 0.5);.dashboard .MuiCard-root:hover {
+
+}  transform: translateY(-5px);
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+
+.stat-card:hover {}
+
+  transform: translateY(-8px);
+
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);.dashboard .MuiTypography-h4 {
+
+}  margin-bottom: 32px;
+
+  color: #2c3e50;
+
+.stat-value {  font-weight: 700;
+
+  font-weight: 700;  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  margin-top: 8px;}
+
+  background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+
+  -webkit-background-clip: text;.dashboard .MuiTypography-h6 {
+
+  -webkit-text-fill-color: transparent;  color: #34495e;
+
+  background-clip: text;  font-weight: 600;
+
+}  margin-bottom: 20px;
+
+  position: relative;
+
+.stat-value.income {  padding-bottom: 8px;
+
+  background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);}
+
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;.dashboard .MuiTypography-h6::after {
+
+  background-clip: text;  content: '';
+
+}  position: absolute;
+
+  bottom: 0;
+
+.stat-value.expense {  left: 0;
+
+  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);  width: 40px;
+
+  -webkit-background-clip: text;  height: 3px;
+
+  -webkit-text-fill-color: transparent;  background: linear-gradient(90deg, #2196f3, #4caf50);
+
+  background-clip: text;  border-radius: 2px;
+
+}}
+
+
+
+.stat-icon {.dashboard .MuiCardContent-root {
+
+  font-size: 2.5rem !important;  padding: 24px;
+
+  color: #2196f3;}
+
+  opacity: 0.7;
+
+}.dashboard .CircularProgressbar {
+
+  width: 100%;
+
+.wallet-card .stat-icon {  height: 100%;
+
+  color: #2196f3;}
+
+}
+
+.dashboard .CircularProgressbar .CircularProgressbar-text {
+
+.income-card .stat-icon {  fill: #2c3e50;
+
+  color: #4caf50;  font-size: 16px;
+
+}  font-weight: bold;
+
+}
+
+.expense-card .stat-icon {
+
+  color: #f44336;.dashboard .CircularProgressbar .CircularProgressbar-path {
+
+}  stroke-linecap: round;
+
+  transition: stroke-dashoffset 0.5s ease;
+
+.status-card .stat-icon {}
+
+  color: #ff9800;
+
+}.dashboard .CircularProgressbar .CircularProgressbar-trail {
+
+  stroke: #ecf0f1;
+
+/* Cards */}
+
+.dashboard .MuiCard-root {
+
+  border-radius: 12px;.dashboard .MuiCard-root.MuiCard-outlined {
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);  background-color: #f8f9fa;
+
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);  border: 1px solid rgba(0, 0, 0, 0.12);
+
+  background: rgba(255, 255, 255, 0.95);  margin-bottom: 8px;
+
+  border: 1px solid rgba(255, 255, 255, 0.5);}
+
+  backdrop-filter: blur(10px);
+
+}/* Wallet Balance Card */
+
+.wallet-balance {
+
+.dashboard .MuiCard-root:hover {  font-size: 2rem;
+
+  transform: translateY(-4px);  font-weight: 700;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);  color: #2196f3;
+
+}  text-shadow: 0 2px 4px rgba(33, 150, 243, 0.2);
+
+  margin: 8px 0;
+
+.dashboard .MuiCardContent-root {  transition: all 0.3s ease;
+
+  padding: 24px;}
+
+}
+
+.wallet-balance:hover {
+
+/* Typography */  transform: scale(1.02);
+
+.dashboard .MuiTypography-h4 {}
+
+  color: #2c3e50;
+
+  font-weight: 700;/* Progress Cards */
+
+  margin-bottom: 8px;.progress-card {
+
+}  position: relative;
+
+  overflow: hidden;
+
+.dashboard .MuiTypography-h6 {}
+
+  color: #34495e;
+
+  font-weight: 600;.progress-card::before {
+
+  margin-bottom: 20px;  content: '';
+
+  position: relative;  position: absolute;
+
+  padding-bottom: 12px;  top: 0;
+
+}  left: 0;
+
+  width: 100%;
+
+.dashboard .MuiTypography-h6::after {  height: 100%;
+
+  content: '';  background: linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+
+  position: absolute;  z-index: 1;
+
+  bottom: 0;}
+
+  left: 0;
+
+  width: 50px;.progress-card .CircularProgressbar {
+
+  height: 3px;  width: 100%;
+
+  background: linear-gradient(90deg, #2196f3, #4caf50);  height: 100%;
+
+  border-radius: 2px;  transition: all 0.5s ease;
+
+}}
+
+
+
+.dashboard .MuiTypography-body2 {.progress-card:hover .CircularProgressbar {
+
+  color: #7f8c8d;  transform: scale(1.05);
+
+  font-size: 0.875rem;}
+
+}
+
+.progress-card .CircularProgressbar .CircularProgressbar-text {
+
+/* Buttons */  fill: #2c3e50;
+
+.dashboard .MuiButton-contained {  font-size: 20px;
+
+  border-radius: 8px;  font-weight: bold;
+
+  text-transform: none;  dominant-baseline: middle;
+
+  font-weight: 600;  text-anchor: middle;
+
+  padding: 10px 16px;}
+
+  transition: all 0.3s ease;
+
+}/* Chart Styling */
+
+.dashboard .recharts-wrapper {
+
+.dashboard .MuiButton-contained:hover {  margin: 0 auto;
+
+  transform: translateY(-2px);  transition: all 0.3s ease;
+
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);}
+
+}
+
+.dashboard .recharts-wrapper:hover {
+
+.dashboard .MuiButton-outlined {  transform: scale(1.02);
+
+  border-radius: 8px;}
+
+  text-transform: none;
+
+  font-weight: 600;.dashboard .recharts-surface {
+
+  padding: 10px 16px;  overflow: visible;
+
+  transition: all 0.3s ease;}
+
+  border-color: #e0e0e0;
+
+}.dashboard .recharts-tooltip-wrapper {
+
+  background: rgba(255, 255, 255, 0.95) !important;
+
+.dashboard .MuiButton-outlined:hover {  border-radius: 8px !important;
+
+  border-color: #2196f3;  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+
+  background-color: rgba(33, 150, 243, 0.04);  padding: 12px !important;
+
+  transform: translateY(-2px);  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+
+}}
+
+
+
+/* Charts *//* Table Styling */
+
+.dashboard .recharts-wrapper {.dashboard .MuiTable-root {
+
+  margin: 0 auto;  background: rgba(255, 255, 255, 0.8);
+
+  transition: all 0.3s ease;  border-radius: 8px;
+
+}  overflow: hidden;
+
+}
+
+.dashboard .recharts-tooltip-wrapper {
+
+  outline: none;.dashboard .MuiTableHead-root {
+
+  border-radius: 8px;  background: linear-gradient(45deg, #2196f3, #4caf50);
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);}
+
+}
+
+.dashboard .MuiTableHead-root .MuiTableCell-head {
+
+/* Loading and Error States */  color: white;
+
+.dashboard .MuiAlert-root {  font-weight: 600;
+
+  border-radius: 8px;}
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  margin-bottom: 16px;.dashboard .MuiTableBody-root .MuiTableRow-root:hover {
+
+}  background: rgba(33, 150, 243, 0.05);
+
+}
+
+/* Animations */
+
+@keyframes slideIn {/* Responsive Design */
+
+  from {@media (max-width: 960px) {
+
+    opacity: 0;  .dashboard {
+
+    transform: translateY(20px);    padding: 16px;
+
+  }  }
+
+  to {
+
+    opacity: 1;  .dashboard .MuiCard-root {
+
+    transform: translateY(0);    margin-bottom: 20px;
+
+  }  }
+
+}
+
+  .dashboard .MuiTypography-h4 {
+
+.dashboard .MuiGrid-item {    font-size: 1.75rem;
+
+  animation: slideIn 0.3s ease-out;    margin-bottom: 24px;
+
+}  }
+
+
+
+/* Responsive */  .wallet-balance {
+
+@media (max-width: 768px) {    font-size: 1.75rem;
+
+  .dashboard {  }
+
+    padding: 16px;
+
+  }  .quick-actions-card .MuiButton-root {
+
+    padding: 8px;
+
+  .dashboard .MuiCardContent-root {    font-size: 0.875rem;
+
+    padding: 16px;  }
+
+  }}
+
+
+
+  .stat-icon {@media (max-width: 600px) {
+
+    font-size: 2rem !important;  .dashboard {
+
+  }    padding: 12px;
+
+}  }
+
+
+
+@media (max-width: 600px) {  .dashboard .MuiCard-root {
+
+  .dashboard {    margin-bottom: 16px;
+
+    padding: 12px;  }
+
+  }
+
+  .dashboard .MuiCardContent-root {
+
+  .dashboard .MuiCardContent-root {    padding: 16px;
+
+    padding: 12px;  }
+
+  }
+
+  .dashboard .MuiTypography-h4 {
+
+  .dashboard .MuiTypography-h4 {    font-size: 1.5rem;
+
+    font-size: 1.5rem;    margin-bottom: 20px;
+
+  }  }
+
+
+
+  .stat-icon {  .wallet-balance {
+
+    font-size: 1.5rem !important;    font-size: 1.5rem;
+
+  }  }
+
+}
+
+  .quick-actions-card .MuiButton-root {
+    padding: 6px;
+    font-size: 0.75rem;
+  }
+
+  .recent-transactions-card .MuiListItemText-primary {
+    font-size: 0.875rem;
+  }
+}
+
+/* Loading State */
+.dashboard-loading {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Content Spacing */
+.dashboard .card-content-spacing {
+  margin-top: 20px;
+}
+
+/* Progress Indicators */
+.dashboard .progress-label {
+  margin-top: 12px;
+  text-align: center;
+  color: #7f8c8d;
+  font-weight: 500;
+}
+
+/* Budget and Savings Details */
+.budget-detail, .savings-detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.budget-detail:hover, .savings-detail:hover {
+  background: rgba(33, 150, 243, 0.05);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.budget-detail:last-child, .savings-detail:last-child {
+  border-bottom: none;
+}
+
+.label {
+  font-weight: 600;
+  color: #34495e;
+  min-width: 100px;
+  text-align: left;
+}
+
+/* Progress bar colors */
+.budget-progress {
+  --progress-color: #4caf50;
+}
+
+.budget-progress.warning {
+  --progress-color: #ff9800;
+}
+
+.budget-progress.danger {
+  --progress-color: #f44336;
+}
+
+.savings-progress {
+  --progress-color: #2196f3;
+}
+
+.savings-progress.warning {
+  --progress-color: #ff9800;
+}
+
+.savings-progress.success {
+  --progress-color: #4caf50;
+}
+
+/* Welcome Card for New Users */
+.welcome-card {
+  background: linear-gradient(135deg, #2196f3, #4caf50);
+  color: white;
+  border-radius: 16px;
+  padding: 32px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(33, 150, 243, 0.2);
+}
+
+.welcome-card .MuiTypography-h5 {
+  color: white;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.welcome-card .MuiTypography-body1 {
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 24px;
+}
+
+.welcome-card .MuiButton-root {
+  background: white;
+  color: #2196f3;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.welcome-card .MuiButton-root:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Quick Actions Card */
+.quick-actions-card .MuiButton-root {
+  margin: 4px 0;
+  transition: all 0.3s ease;
+}
+
+.quick-actions-card .MuiButton-root:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Recent Transactions Card */
+.recent-transactions-card .MuiListItemButton-root {
+  border-radius: 8px;
+  margin: 4px 0;
+  transition: all 0.3s ease;
+}
+
+.recent-transactions-card .MuiListItemButton-root:hover {
+  background-color: rgba(33, 150, 243, 0.05);
+}
+
+.recent-transactions-card .MuiListItemIcon-root {
+  min-width: 40px;
+}
+
+.recent-transactions-card .MuiListItemText-primary {
+  font-weight: 500;
+}
+
+.recent-transactions-card .MuiListItemText-secondary {
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 0.875rem;
+} 
