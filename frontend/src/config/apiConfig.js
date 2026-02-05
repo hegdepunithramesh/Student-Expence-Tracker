@@ -4,10 +4,10 @@
  */
 
 // Backend URL configuration
-// FORCE PORT 5000 - Do not use environment variable to avoid conflicts
+// Use environment variable in production, fallback to localhost in development
 export const API_CONFIG = {
-  // HARDCODED to 5000 to ensure consistency
-  BASE_URL: "http://localhost:5000",
+  // Use Vite environment variable
+  BASE_URL: import.meta.env.VITE_API_URL || "http://localhost:5000",
   
   // Backend port (for reference)
   PORT: 5000,

@@ -20,21 +20,35 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const app = express();
 
-// CORS configuration - allow dev ports 5173-5180 and common Vite ports
-app.use(cors((req, callback) => {
-    const origin = req.get('origin');
-    // Allow localhost on any port for development, or production URL
-    const isLocalhost = /^http:\/\/localhost:\d+$/.test(origin);
-    const allowedOrigin = isLocalhost 
-        ? origin 
-        : (process.env.ALLOWED_ORIGIN || "http://localhost:5173");
-    
-    callback(null, {
-        origin: allowedOrigin,
-        credentials: true,
-        methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
-        allowedHeaders: ["Content-Type", "Authorization"]
-    });
+// CORS configuration - allow dev and production
+const allowedOrigins = [
+    'http://localhost:5173',
+    'http://localhost:5174',
+    'http://localhost:5175',
+    process.env.FRONTEND_URL,
+    process.env.ALLOWED_ORIGIN
+].filter(Boolean);
+
+app.use(cors({
+    origin: function(origin, callback) {
+        // Allow requests with no origin (mobile apps, curl, etc.)
+        if (!origin) return callback(null, true);
+        
+        // Check if origin is localhost with any port
+        if (/^http:\/\/localhost:\d+$/.test(origin)) {
+            return callback(null, true);
+        }
+        
+        // Check if origin is in allowed list
+        if (allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+        
+        callback(null, true); // Allow all for now, restrict in production
+    },
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
 // Serve static files
@@ -82,11 +96,12 @@ app.use((req, res) => {
     });
 });
 
-// FORCE PORT 5000 - Override any environment variable to ensure consistency
-const PORT = 5000;
+// Use environment PORT or default to 5000
+const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
     console.log(`✓ Server is running on port ${PORT}`);
+    console.log(`✓ Environment: ${process.env.NODE_ENV || 'development'}`);
     console.log(`✓ Health check available at http://localhost:${PORT}/health`);
 });
 
