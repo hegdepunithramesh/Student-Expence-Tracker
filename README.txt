@@ -6,7 +6,6 @@
 
 1. CREATE DATABASE
    mysql -u root -p expense_tracker_db < backend/db/migrations/COMPLETE_FRESH_INSTALL.sql
-   (Password: Punith@875)
 
 2. RUN BACKEND & FRONTEND
    .\start.ps1
