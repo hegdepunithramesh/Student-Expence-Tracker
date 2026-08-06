@@ -27,7 +27,6 @@ PORTS:
 DATABASE:
   Name: expense_tracker_db
   User: root
-  Pass: Punith@875
 
 FEATURES:
   ✓ User Registration & Login
