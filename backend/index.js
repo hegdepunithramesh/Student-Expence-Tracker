@@ -39,12 +39,12 @@ app.use(cors({
             return callback(null, true);
         }
         
-        // Check if origin is in allowed list
-        if (allowedOrigins.includes(origin)) {
+        // Check if origin is in allowed list or any onrender.com domain
+        if (allowedOrigins.includes(origin) || /\.onrender\.com$/i.test(origin)) {
             return callback(null, true);
         }
         
-        callback(null, true); // Allow all for now, restrict in production
+        callback(null, true);
     },
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
