@@ -9,25 +9,20 @@ export const SavingGoalModel = {
       // Determine goal status
       const status = parseFloat(saved_amount) >= parseFloat(target_amount) ? "completed" : "active";
       
-      // Convert deadline to MySQL format if it's an ISO string
-      const formattedDeadline = deadline ? new Date(deadline).toISOString().slice(0, 19).replace('T', ' ') : null;
+      // Convert deadline to a PostgreSQL date value if it's an ISO string
+      const formattedDeadline = deadline ? new Date(deadline).toISOString().slice(0, 10) : null;
 
       const query = `
         INSERT INTO saving_goals 
         (user_id, goal_name, priority, target_amount, saved_amount, monthly_contribution, deadline, status, created_at, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())
+        RETURNING *
       `;
 
       const values = [user_id, goal_name, priority, target_amount, saved_amount, monthly_contribution || 0, formattedDeadline, status];
 
       const [result] = await db.execute(query, values);
-
-      // Fetch the inserted row using LAST_INSERT_ID()
-      const [savedGoal] = await db.execute(
-        `SELECT * FROM saving_goals WHERE goal_id = LAST_INSERT_ID()`
-      );
-
-      return savedGoal[0]; // Return the inserted row
+      return result.rows[0]; // Return the inserted row
     } catch (error) {
       throw error;
     }
@@ -206,9 +201,9 @@ export const getRecentTransactions = async (userId) => {
       SELECT 
         t.transaction_id as id,
         t.amount,
-        t.transaction_type as type,
+        t.type as type,
         t.description,
-        DATE_FORMAT(t.transaction_date, '%Y-%m-%d') as date,
+        TO_CHAR(t.transaction_date, 'YYYY-MM-DD') as date,
         c.category_name as category
       FROM transactions t
       LEFT JOIN categories c ON t.category_id = c.category_id

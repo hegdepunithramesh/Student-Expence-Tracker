@@ -106,8 +106,8 @@ export const findBudgetByUserId = async (userId) => {
     // Get budgets with category information
     const [rows] = await db.query(
       `SELECT b.*, c.category_name,
-              DATE_FORMAT(b.start_date, '%Y-%m-%d') as start_date,
-              DATE_FORMAT(b.end_date, '%Y-%m-%d') as end_date,
+              TO_CHAR(b.start_date, 'YYYY-MM-DD') as start_date,
+              TO_CHAR(b.end_date, 'YYYY-MM-DD') as end_date,
               COALESCE(b.remaining_amount, b.amount) as remaining_amount
        FROM budget b 
        JOIN categories c ON b.category_id = c.category_id 

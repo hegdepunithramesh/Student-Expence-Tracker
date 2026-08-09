@@ -29,21 +29,21 @@ export const getDashboardData = async (req, res) => {
         // Get spending trends (last 6 months) - using income and expenses tables
         const spendingTrendsQuery = `
             SELECT 
-                DATE_FORMAT(date, '%Y-%m') as month,
+                TO_CHAR(date, 'YYYY-MM') as month,
                 COALESCE(SUM(CASE WHEN t.type = 'expense' THEN t.amount ELSE 0 END), 0) as expenses,
                 COALESCE(SUM(CASE WHEN t.type = 'income' THEN t.amount ELSE 0 END), 0) as income
             FROM (
                 SELECT date, amount, 'expense' as type, wallet_id
                 FROM expenses
                 WHERE wallet_id IN (SELECT wallet_id FROM wallet WHERE user_id = ?)
-                AND date >= DATE_SUB(CURRENT_DATE, INTERVAL 6 MONTH)
+                AND date >= CURRENT_DATE - INTERVAL '6 months'
                 UNION ALL
                 SELECT date, amount, 'income' as type, wallet_id
                 FROM income
                 WHERE wallet_id IN (SELECT wallet_id FROM wallet WHERE user_id = ?)
-                AND date >= DATE_SUB(CURRENT_DATE, INTERVAL 6 MONTH)
+                AND date >= CURRENT_DATE - INTERVAL '6 months'
             ) as t
-            GROUP BY DATE_FORMAT(date, '%Y-%m')
+            GROUP BY TO_CHAR(date, 'YYYY-MM')
             ORDER BY month ASC;
         `;
 
@@ -58,8 +58,8 @@ export const getDashboardData = async (req, res) => {
                     b.end_date,
                     c.category_name,
                     CASE 
-                        WHEN b.start_date <= CURDATE() AND b.end_date >= CURDATE() THEN 'active'
-                        WHEN b.end_date < CURDATE() THEN 'expired'
+                        WHEN b.start_date <= CURRENT_DATE AND b.end_date >= CURRENT_DATE THEN 'active'
+                        WHEN b.end_date < CURRENT_DATE THEN 'expired'
                         ELSE 'future'
                     END as budget_status,
                     COALESCE(
@@ -82,18 +82,19 @@ export const getDashboardData = async (req, res) => {
                 COUNT(CASE WHEN budget_status = 'active' THEN 1 END) as active_budgets_count,
                 COUNT(CASE WHEN budget_status = 'expired' THEN 1 END) as expired_budgets_count,
                 COUNT(CASE WHEN budget_status = 'future' THEN 1 END) as future_budgets_count,
-                GROUP_CONCAT(
-                    CONCAT(
-                        'Budget ID: ', budget_id, 
-                        ', Category: ', category_name,
-                        ', Amount: ', amount,
-                        ', Spent: ', spent_amount,
-                        ', Remaining: ', (amount - spent_amount),
-                        ', Start: ', DATE_FORMAT(start_date, '%Y-%m-%d'),
-                        ', End: ', DATE_FORMAT(end_date, '%Y-%m-%d'),
-                        ', Status: ', budget_status
-                    )
-                    SEPARATOR '\n'
+                string_agg(
+                    format(
+                        'Budget ID: %s, Category: %s, Amount: %s, Spent: %s, Remaining: %s, Start: %s, End: %s, Status: %s',
+                        budget_id,
+                        category_name,
+                        amount,
+                        spent_amount,
+                        (amount - spent_amount),
+                        TO_CHAR(start_date, 'YYYY-MM-DD'),
+                        TO_CHAR(end_date, 'YYYY-MM-DD'),
+                        budget_status
+                    ),
+                    E'\n'
                 ) as budget_details
             FROM AllBudgets`,
             [userId]
@@ -111,8 +112,8 @@ export const getDashboardData = async (req, res) => {
                 b.end_date,
                 c.category_name,
                 CASE 
-                    WHEN b.start_date <= CURDATE() AND b.end_date >= CURDATE() THEN 'active'
-                    WHEN b.end_date < CURDATE() THEN 'expired'
+                    WHEN b.start_date <= CURRENT_DATE AND b.end_date >= CURRENT_DATE THEN 'active'
+                    WHEN b.end_date < CURRENT_DATE THEN 'expired'
                     ELSE 'future'
                 END as budget_status,
                 COALESCE(

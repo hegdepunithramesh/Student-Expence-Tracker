@@ -39,23 +39,23 @@ router.get('/monthly', authenticateToken, async (req, res) => {
         // Get monthly expenses
         const [expenseResults] = await db.query(`
             SELECT 
-                DATE_FORMAT(e.date, '%Y-%m') as month,
+                TO_CHAR(e.date, 'YYYY-MM') as month,
                 SUM(e.amount) as expenses
             FROM expenses e
             WHERE e.wallet_id IN (SELECT wallet_id FROM wallet WHERE user_id = ?)
-            AND e.date >= DATE_SUB(CURRENT_DATE, INTERVAL 6 MONTH)
-            GROUP BY DATE_FORMAT(e.date, '%Y-%m')
+            AND e.date >= CURRENT_DATE - INTERVAL '6 months'
+            GROUP BY TO_CHAR(e.date, 'YYYY-MM')
         `, [userId]);
 
         // Get monthly income
         const [incomeResults] = await db.query(`
             SELECT 
-                DATE_FORMAT(i.date, '%Y-%m') as month,
+                TO_CHAR(i.date, 'YYYY-MM') as month,
                 SUM(i.amount) as income
             FROM income i
             WHERE i.wallet_id IN (SELECT wallet_id FROM wallet WHERE user_id = ?)
-            AND i.date >= DATE_SUB(CURRENT_DATE, INTERVAL 6 MONTH)
-            GROUP BY DATE_FORMAT(i.date, '%Y-%m')
+            AND i.date >= CURRENT_DATE - INTERVAL '6 months'
+            GROUP BY TO_CHAR(i.date, 'YYYY-MM')
         `, [userId]);
 
         // Merge results

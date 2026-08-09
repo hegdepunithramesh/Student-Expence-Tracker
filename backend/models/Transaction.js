@@ -442,11 +442,11 @@ export const getBudgetSummary = async (userId) => {
       `SELECT b.budget_id, b.category_id, c.category_name, 
               b.amount as budget_amount, 
               b.remaining_amount,
-              DATE_FORMAT(b.start_date, '%Y-%m-%d') as start_date,
-              DATE_FORMAT(b.end_date, '%Y-%m-%d') as end_date
+              TO_CHAR(b.start_date, 'YYYY-MM-DD') as start_date,
+              TO_CHAR(b.end_date, 'YYYY-MM-DD') as end_date
        FROM budget b
        JOIN categories c ON b.category_id = c.category_id
-       WHERE b.user_id = ? AND b.end_date >= CURDATE()
+       WHERE b.user_id = ? AND b.end_date >= CURRENT_DATE
        ORDER BY b.end_date ASC`,
       [userId]
     );
@@ -473,7 +473,7 @@ export const getTransactionById = async (transactionId, userId) => {
         date as transaction_date,
         category_id,
         c.category_name,
-        DATE_FORMAT(date, '%Y-%m-%d') as formatted_date
+        TO_CHAR(date, 'YYYY-MM-DD') as formatted_date
        FROM expenses e
        LEFT JOIN categories c ON e.category_id = c.category_id
        WHERE e.expense_id = ? AND e.wallet_id IN (SELECT wallet_id FROM wallet WHERE user_id = ?)`,
@@ -494,7 +494,7 @@ export const getTransactionById = async (transactionId, userId) => {
         date as transaction_date,
         NULL as category_id,
         NULL as category_name,
-        DATE_FORMAT(date, '%Y-%m-%d') as formatted_date
+        TO_CHAR(date, 'YYYY-MM-DD') as formatted_date
        FROM income
        WHERE income_id = ? AND wallet_id IN (SELECT wallet_id FROM wallet WHERE user_id = ?)`,
       [transactionId, userId]
@@ -528,7 +528,7 @@ export const getTransactionsByUserId = async (userId) => {
         e.category_id,
         e.budget_id,
         c.category_name,
-        DATE_FORMAT(date, '%Y-%m-%d') as formatted_date
+        TO_CHAR(date, 'YYYY-MM-DD') as formatted_date
        FROM expenses e
        LEFT JOIN categories c ON e.category_id = c.category_id
        WHERE e.wallet_id IN (SELECT wallet_id FROM wallet WHERE user_id = ?)
@@ -547,7 +547,7 @@ export const getTransactionsByUserId = async (userId) => {
         i.category_id,
         i.budget_id,
         c.category_name,
-        DATE_FORMAT(date, '%Y-%m-%d') as formatted_date
+        TO_CHAR(date, 'YYYY-MM-DD') as formatted_date
        FROM income i
        LEFT JOIN categories c ON i.category_id = c.category_id
        WHERE i.wallet_id IN (SELECT wallet_id FROM wallet WHERE user_id = ?)
@@ -576,7 +576,7 @@ export const getRecentTransactions = async (userId) => {
         amount,
         'expense' as type,
         description,
-        DATE_FORMAT(date, '%Y-%m-%d') as date,
+        TO_CHAR(date, 'YYYY-MM-DD') as date,
         c.category_name as category
        FROM expenses e
        LEFT JOIN categories c ON e.category_id = c.category_id
@@ -593,7 +593,7 @@ export const getRecentTransactions = async (userId) => {
         amount,
         'income' as type,
         description,
-        DATE_FORMAT(date, '%Y-%m-%d') as date,
+        TO_CHAR(date, 'YYYY-MM-DD') as date,
         'Income' as category
        FROM income
        WHERE wallet_id IN (SELECT wallet_id FROM wallet WHERE user_id = ?)

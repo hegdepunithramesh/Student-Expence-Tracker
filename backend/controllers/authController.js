@@ -11,26 +11,49 @@ export const register = async (req, res) => {
     try {
         console.log("Register request received");
 
-        // CHECK IF USER EXISTS (More efficient way)
-        const checkUserQuery = "SELECT COUNT(*) AS count FROM users WHERE email = ?";
-        const [rows] = await db.execute(checkUserQuery, [req.body.email]);
+        const name = (req.body.name || '').trim();
+        const email = (req.body.email || '').trim().toLowerCase();
+        const password = req.body.password || '';
+        const phoneNo = (req.body.phone_no || '').trim();
 
-        if (rows[0].count > 0) {
-            return res.status(400).json({ message: "User already exists" });
+        if (!name || !email || !password) {
+            return res.status(400).json({
+                message: "Name, email, and password are required"
+            });
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            return res.status(400).json({
+                message: "Please enter a valid email address"
+            });
+        }
+
+        if (password.length < 8) {
+            return res.status(400).json({
+                message: "Password must be at least 8 characters long"
+            });
+        }
+
+        // CHECK IF USER EXISTS (Check by email or username)
+        const checkUserQuery = "SELECT COUNT(*) AS count FROM users WHERE LOWER(email) = LOWER(?) OR LOWER(name) = LOWER(?)";
+        const [rows] = await db.execute(checkUserQuery, [email, name]);
+
+        if (Number(rows[0]?.count || 0) > 0) {
+            return res.status(400).json({ message: "User with this email or username already exists" });
         }
 
         // Encrypt password
         const salt = bcrypt.genSaltSync(10);
-        const hash = bcrypt.hashSync(req.body.password, salt);
+        const hash = bcrypt.hashSync(password, salt);
 
         // INSERT NEW USER
-        // Note: phone_no column doesn't exist in the users table, so we only insert available fields
-        const insertUserQuery = "INSERT INTO users (`name`, `email`, `password`) VALUES (?, ?, ?)";
-        const values = [req.body.name, req.body.email, hash];
+        const insertUserQuery = "INSERT INTO users (name, email, password, phone_no) VALUES (?, ?, ?, ?)";
+        const values = [name, email, hash, phoneNo || null];
 
         await db.execute(insertUserQuery, values);
 
-        return res.status(201).json({ message: "User has been created successfully" });
+        return res.status(201).json({ message: "Account created successfully. You can now log in." });
 
     } catch (error) {
         console.error("Error:", error);
@@ -40,10 +63,20 @@ export const register = async (req, res) => {
 
 export const login = async (req, res) => {
     try {
-        const q = "SELECT user_id, name, email, password FROM users WHERE name = ?";
-        const [data] = await db.execute(q, [req.body.name]);
+        const identifier = (req.body.name || req.body.email || '').trim();
+        const passwordInput = req.body.password || '';
 
-        if (data.length === 0) {
+        if (!identifier || !passwordInput) {
+            return res.status(400).json({
+                success: false,
+                message: "Username/Email and password are required"
+            });
+        }
+
+        const q = "SELECT user_id, name, email, password FROM users WHERE LOWER(name) = LOWER(?) OR LOWER(email) = LOWER(?)";
+        const [data] = await db.execute(q, [identifier, identifier]);
+
+        if (!data || data.length === 0) {
             return res.status(404).json({
                 success: false,
                 message: "User not found"
@@ -51,7 +84,7 @@ export const login = async (req, res) => {
         }
 
         const user = data[0];
-        const isPasswordCorrect = bcrypt.compareSync(req.body.password, user.password);
+        const isPasswordCorrect = bcrypt.compareSync(passwordInput, user.password);
         
         if (!isPasswordCorrect) {
             return res.status(400).json({

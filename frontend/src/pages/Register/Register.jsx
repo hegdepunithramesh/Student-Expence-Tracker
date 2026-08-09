@@ -14,16 +14,46 @@ const Register = () =>{
 
     const [err,setError] = useState(null);
     const [loading, setLoading] = useState(false);
+    const [validationError, setValidationError] = useState(null);
 
     const navigate = useNavigate();
     const handleChange = e =>{
         setInputs(prev=>({...prev,[e.target.name]:e.target.value}))
+        if (validationError) setValidationError(null);
     }
+
+    const validateForm = () => {
+        const name = inputs.name.trim();
+        const email = inputs.email.trim();
+        const password = inputs.password;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!name || !email || !password) {
+            return "Name, email, and password are required.";
+        }
+
+        if (!emailRegex.test(email)) {
+            return "Enter a valid email address.";
+        }
+
+        if (password.length < 8) {
+            return "Password must be at least 8 characters long.";
+        }
+
+        return null;
+    };
     
     const handleSubmit = async(e)=>{
         e.preventDefault();
+        const formError = validateForm();
+        if (formError) {
+            setValidationError(formError);
+            return;
+        }
+
         setLoading(true);
         setError(null);
+        setValidationError(null);
         try{
             await registerUser(inputs);
             setLoading(false);
@@ -53,6 +83,9 @@ const Register = () =>{
     <span className="text-part left">Welcome</span>
 </div>
             <p className="subtitle">Please fill in your details</p>
+            <p className="subtitle" style={{ marginTop: '-8px' }}>
+                Required: name, valid email, and password with at least 8 characters.
+            </p>
             <form onSubmit={handleSubmit} className="login-form">
                 <div className="form-group">
                 <input required type="text" placeholder="Username" name="name" onChange={handleChange}/>
@@ -72,6 +105,7 @@ const Register = () =>{
                 </button>
                 <span>Already a user? <Link to="/login" className="custom-link">Login</Link></span>
                 </div>
+                {validationError && <p className="error-message">{validationError}</p>}
                 {err && <p className="error-message">{typeof err === 'string' ? err : err.message || JSON.stringify(err)}</p>}
               
             </form>
