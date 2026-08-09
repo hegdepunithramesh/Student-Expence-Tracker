@@ -107,10 +107,11 @@ export const login = async (req, res) => {
             sameSite: isProd ? "none" : "lax"
         };
 
-        // Send token as a cookie & return user data
+        // Send token as a cookie & return user data (including token for Authorization header fallback)
         res.cookie("accessToken", token, cookieOptions).status(200).json({
             success: true,
             user: userData,
+            token: token,
             message: "Login successful"
         });
 

@@ -4,7 +4,9 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 export const authenticateToken = (req, res, next) => {
-    const token = req.cookies.accessToken;
+    const authHeader = req.headers.authorization || req.headers.Authorization;
+    const bearerToken = authHeader && authHeader.startsWith('Bearer ') ? authHeader.split(' ')[1] : null;
+    const token = req.cookies.accessToken || bearerToken;
     
     if (!token) {
         return res.status(401).json({

@@ -13,9 +13,13 @@ const API = axios.create({
   timeout: API_CONFIG.TIMEOUT,
 });
 
-// Add request interceptor for debugging
+// Add request interceptor for debugging and auth token injection
 API.interceptors.request.use(
   (config) => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
     console.log(`Making ${config.method?.toUpperCase()} request to: ${config.baseURL}${config.url}`);
     return config;
   },

@@ -18,6 +18,9 @@ export const AuthContextProvider = ({ children }) => {
             if (res.data && res.data.user) {
                 setCurrentUser(res.data.user);
                 localStorage.setItem("user", JSON.stringify(res.data.user));
+                if (res.data.token) {
+                    localStorage.setItem("token", res.data.token);
+                }
                 return res.data;
             } else if (res.data && res.data.message) {
                 throw new Error(res.data.message);
@@ -53,6 +56,7 @@ export const AuthContextProvider = ({ children }) => {
             // Always clear local state
             setCurrentUser(null);
             localStorage.removeItem("user");
+            localStorage.removeItem("token");
         }
     };
 
@@ -68,11 +72,13 @@ export const AuthContextProvider = ({ children }) => {
                 if (!res.data || !res.data.success) {
                     setCurrentUser(null);
                     localStorage.removeItem("user");
+                    localStorage.removeItem("token");
                 }
             } catch (error) {
                 console.error("Auth check failed:", error);
                 setCurrentUser(null);
                 localStorage.removeItem("user");
+                localStorage.removeItem("token");
             }
         };
 
