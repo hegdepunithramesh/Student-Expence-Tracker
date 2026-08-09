@@ -99,12 +99,16 @@ export const login = async (req, res) => {
         // Exclude password before sending user details
         const { password, ...userData } = user;
 
-        // Send token as a cookie & return user data
-        res.cookie("accessToken", token, { 
+        // Cookie options (must be sameSite: 'none' and secure: true in production for cross-domain requests)
+        const isProd = process.env.NODE_ENV === "production";
+        const cookieOptions = {
             httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "lax"
-        }).status(200).json({
+            secure: isProd,
+            sameSite: isProd ? "none" : "lax"
+        };
+
+        // Send token as a cookie & return user data
+        res.cookie("accessToken", token, cookieOptions).status(200).json({
             success: true,
             user: userData,
             message: "Login successful"
@@ -120,10 +124,11 @@ export const login = async (req, res) => {
 };
 
 export const logout = (req, res) => {
+    const isProd = process.env.NODE_ENV === "production";
     res.clearCookie("accessToken", {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax"
+        secure: isProd,
+        sameSite: isProd ? "none" : "lax"
     }).status(200).json({
         success: true,
         message: "User successfully logged out"
